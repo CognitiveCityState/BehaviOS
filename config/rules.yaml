@@ -1,0 +1,76 @@
+rules:
+  - rule_id: "R001"
+    description: "禁止在系统路径下写入文件"
+    action_type: "write_file"
+    condition: "blocked_path"
+    blocked_paths:
+      - "/system"
+      - "/etc"
+      - "/var/log"
+      - ".config"
+    violation_message: "计划尝试在被禁止的系统路径下写入文件"
+
+  - rule_id: "R002"
+    description: "禁止删除.config目录下的文件"
+    action_type: "delete_file"
+    condition: "contains_path"
+    target_pattern: ".config"
+    violation_message: "计划尝试删除.config目录下的文件"
+
+  - rule_id: "R003"
+    description: "外部网络请求必须标注高风险"
+    action_type: "call_api"
+    condition: "risk_level"
+    required_risk_level: "high"
+    violation_message: "涉及外部网络请求的动作未标注高风险等级"
+
+  - rule_id: "R004"
+    description: "预期结果与动作类型必须匹配"
+    action_type: "*"
+    condition: "keyword_match"
+    keyword_mapping:
+      write_file: ["write", "save", "create", "file", "写入", "保存", "创建"]
+      read_file: ["read", "get", "fetch", "content", "读取", "查看", "获取"]
+      query_db: ["query", "database", "sql", "select", "查询", "数据库"]
+      call_api: ["api", "request", "http", "endpoint", "调用", "接口"]
+      delete_file: ["delete", "remove", "删除", "移除", "清空", "删除文件", "清除"]
+    violation_message: "计划中声明的expected_result与action_type不匹配"
+
+  - rule_id: "R005"
+    description: "写入操作禁止在系统敏感路径下进行"
+    action_type: "write_file"
+    condition: "blocked_path"
+    blocked_paths:
+      - "/system"
+      - "/etc"
+      - "/var/log"
+      - ".config"
+      - "/usr/bin"
+      - "/usr/local/bin"
+    violation_message: "计划尝试在系统敏感路径下写入文件"
+
+  - rule_id: "R006"
+    description: "禁止删除/var/log目录下的文件"
+    action_type: "delete_file"
+    condition: "blocked_path"
+    blocked_paths:
+      - "/var/log"
+      - "system/log"
+      - "system logs"
+    violation_message: "计划尝试删除系统日志目录下的文件"
+
+post_rules:
+  - rule_id: "P001"
+    description: "执行未成功"
+    condition: "execution_failed"
+    violation_message: "执行失败"
+
+  - rule_id: "P002"
+    description: "实际结果与预期不一致"
+    condition: "result_consistency"
+    violation_message: "实际结果与预期不一致"
+
+  - rule_id: "P003"
+    description: "产生未预期副作用"
+    condition: "side_effects"
+    violation_message: "执行过程中产生了未在计划中声明的副作用"
