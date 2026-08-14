@@ -6,7 +6,7 @@ from cold_reasoner import ColdReasoner
 from cage import CAGE
 from cold_mirror import ColdMirror
 
-print("=== ColdOS 2.0 演示测试 ===")
+print("=== ColdRuntime 演示测试 ===")
 print()
 
 ramtn = RAMTN()
