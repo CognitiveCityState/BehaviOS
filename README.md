@@ -13,10 +13,10 @@
 
 </div>
 
-> **Layer:** L5 · Runtime — Cold Trust Protocol Stack
-> **Research Question:** What does a full protocol-aware agent runtime look like — one where every action is pre-authorized, post-verified, and fully auditable?
-> **Method:** FastAPI middleware: RAMTN planning → ColdReasoner pre-verification → one-time authorization token → execution → six post-checks → tamper-evident dual audit.
-> **Status:** Pre-alpha prototype · not for production use.
+> **Layer:** L5 · Runtime — Cold Trust Protocol Stack  
+> **Research Question:** What does a full protocol-aware agent runtime look like — one where every action is pre-authorized, post-verified, and fully auditable?  
+> **Method:** FastAPI middleware: RAMTN planning → ColdReasoner pre-verification → one-time authorization token → execution → six post-checks → tamper-evident dual audit.  
+> **Status:** Pre-alpha prototype · not for production use.  
 > **Related:** [ColdReasoner](https://github.com/cold-os/ColdReasoner) (L3) · [Cold Trust Protocol Stack](https://github.com/cold-os) · arXiv:2512.08740 · figshare:31696846
 
 ---
